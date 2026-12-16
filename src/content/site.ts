@@ -514,7 +514,7 @@ export function frenchSpacing(text: string): string {
   return text.replace(/ ([:?!;%€])/g, ' $1').replace(/(\d) (\d{3})/g, '$1 $2');
 }
 
-function mapStrings<T>(value: T, fn: (text: string) => string): T {
+export function mapStrings<T>(value: T, fn: (text: string) => string): T {
   if (typeof value === 'string') return fn(value) as T;
   if (Array.isArray(value)) return value.map((item) => mapStrings(item, fn)) as T;
   if (value && typeof value === 'object') {

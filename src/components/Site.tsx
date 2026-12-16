@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import { caseSlugs, casePath, getCaseLabels, homeCardHref } from '@/content/projects';
 import { clients, emailAddress, getDictionary, links, type Lang } from '@/content/site';
 import { GoldSweep, Sparkle } from './Decor';
 import {
@@ -60,6 +61,7 @@ function ColumnTitle({ children, id }: { children: React.ReactNode; id: string }
 
 export function Site({ lang }: { lang: Lang }) {
   const t = getDictionary(lang);
+  const caseLabels = getCaseLabels(lang);
   const otherLang = lang === 'fr' ? 'en' : 'fr';
   const word = 'NJIVA OLAF RANAIVOSON'.split('');
 
@@ -184,24 +186,30 @@ export function Site({ lang }: { lang: Lang }) {
             <ol className="projects">
               {t.projects.items.map((project, index) => (
                 <li key={project.id} id={project.id} className="project reveal">
-                  <div className="cover">
-                    <span className="cover-bar" aria-hidden="true">
-                      <span>{project.client}</span>
-                      <i />
-                    </span>
-                    <span className="cover-figure">{project.figure}</span>
-                    <span className="cover-label">{project.figureLabel}</span>
-                  </div>
-                  <div className="project-body">
-                    <span className="project-number" aria-hidden="true">
-                      {pad(index)}
-                    </span>
-                    <div>
-                      <h3>{project.client}</h3>
-                      <p className="project-sector">{project.sector}</p>
-                      <p className="project-text">{project.text}</p>
+                  <a className="project-link" href={homeCardHref(lang, project.id)}>
+                    <div className="cover">
+                      <span className="cover-bar" aria-hidden="true">
+                        <span>{project.client}</span>
+                        <i />
+                      </span>
+                      <span className="cover-figure">{project.figure}</span>
+                      <span className="cover-label">{project.figureLabel}</span>
                     </div>
-                  </div>
+                    <div className="project-body">
+                      <span className="project-number" aria-hidden="true">
+                        {pad(index)}
+                      </span>
+                      <div>
+                        <h3>{project.client}</h3>
+                        <p className="project-sector">{project.sector}</p>
+                        <p className="project-text">{project.text}</p>
+                        <span className="project-more">
+                          {caseLabels.seeCase}
+                          <ArrowIcon />
+                        </span>
+                      </div>
+                    </div>
+                  </a>
                 </li>
               ))}
               <li className="project project-next reveal">
@@ -278,11 +286,16 @@ export function Site({ lang }: { lang: Lang }) {
               <span className="rule" />
             </header>
             <ol className="career">
-              {t.career.items.map((item) => (
+              {t.career.items.map((item, index) => (
                 <li key={item.company} className="reveal">
                   <span className="career-period">{item.period}</span>
                   <div className="career-who">
-                    <h3>{item.company}</h3>
+                    <h3>
+                      <a href={casePath(lang, caseSlugs[index])}>
+                        {item.company}
+                        <ArrowIcon />
+                      </a>
+                    </h3>
                     <p>{item.role}</p>
                   </div>
                   <div className="career-what">

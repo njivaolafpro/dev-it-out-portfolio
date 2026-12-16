@@ -63,3 +63,29 @@ test('every navigation link points to a section of the page', () => {
     assert.ok(page.includes(`id="${href.slice(1)}"`), href);
   }
 });
+
+test('case studies have the same structure in French and English, and their images exist', async () => {
+  const { getCases, caseSlugs, homeCardHref } = await import('../src/content/projects.ts');
+  const fr = getCases('fr');
+  const en = getCases('en');
+  assert.deepEqual(shape(fr), shape(en));
+  assert.equal(new Set(caseSlugs).size, caseSlugs.length);
+  for (const study of fr) {
+    for (const shot of study.shots) {
+      assert.ok(statSync(join('public', shot.src)).isFile(), `missing ${shot.src}`);
+    }
+    for (const diagram of study.diagrams) {
+      const ids = new Set(diagram.nodes.map((node) => node.id));
+      for (const edge of diagram.edges) {
+        assert.ok(ids.has(edge.from) && ids.has(edge.to), `${study.slug}: broken edge ${edge.from} → ${edge.to}`);
+      }
+    }
+  }
+  for (const text of collectStrings(fr)) {
+    assert.ok(!text.includes("'"), `straight apostrophe in: ${text}`);
+  }
+  for (const project of getDictionary('fr').projects.items) {
+    const slug = homeCardHref('fr', project.id).split('/')[2].split('#')[0];
+    assert.ok(caseSlugs.includes(slug), `home card ${project.id} has no case page`);
+  }
+});
