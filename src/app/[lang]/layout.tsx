@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Cormorant_Garamond, Jost, League_Gothic, Mrs_Saint_Delafield, Oswald } from 'next/font/google';
 import { notFound } from 'next/navigation';
-import { emailAddress, getDictionary, isLang, langs, links, siteUrl } from '@/content/site';
+import { emailAddress, getDictionary, homePath, isLang, langs, links, siteUrl } from '@/content/site';
 import '../globals.css';
 
 const display = League_Gothic({
@@ -49,7 +49,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { lang } = await params;
   if (!isLang(lang)) return {};
   const { meta } = getDictionary(lang);
-  const path = lang === 'fr' ? '/' : '/en';
+  const path = homePath(lang);
 
   return {
     metadataBase: new URL(siteUrl),
@@ -57,7 +57,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     description: meta.description,
     alternates: {
       canonical: path,
-      languages: { fr: '/', en: '/en', 'x-default': '/' },
+      languages: { fr: homePath('fr'), en: homePath('en'), 'x-default': homePath('en') },
     },
     openGraph: {
       type: 'profile',

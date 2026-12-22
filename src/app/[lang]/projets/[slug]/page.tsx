@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     description: study.summary,
     alternates: {
       canonical: casePath(lang, slug),
-      languages: { fr: casePath('fr', slug), en: casePath('en', slug), 'x-default': casePath('fr', slug) },
+      languages: { fr: casePath('fr', slug), en: casePath('en', slug), 'x-default': casePath('en', slug) },
     },
     openGraph: { title: study.title, description: study.summary, url: casePath(lang, slug) },
   };

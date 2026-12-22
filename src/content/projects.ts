@@ -777,9 +777,9 @@ export function getCase(lang: Lang, slug: string): CaseStudy | undefined {
   return getCases(lang).find((item) => item.slug === slug);
 }
 
-/** Path of a case study page: French at the root, English under /en/projects. */
+/** Path of a case study page: English at the root (/projects), French under /fr/projets. */
 export function casePath(lang: Lang, slug: string, hash?: string): string {
-  const base = lang === 'fr' ? `/projets/${slug}` : `/en/projects/${slug}`;
+  const base = lang === 'fr' ? `/fr/projets/${slug}` : `/projects/${slug}`;
   return hash ? `${base}#${hash}` : base;
 }
 

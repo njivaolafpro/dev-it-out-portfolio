@@ -13,7 +13,7 @@ export function generateStaticParams() {
 
 export default async function OpengraphImage({ params }: { params: Promise<{ lang: string }> }) {
   const { lang } = await params;
-  const t = getDictionary(isLang(lang) ? lang : 'fr');
+  const t = getDictionary(isLang(lang) ? lang : 'en');
   const [font, photo] = await Promise.all([
     readFile(join(process.cwd(), 'src/assets/LeagueGothic-Regular.ttf')),
     readFile(join(process.cwd(), 'public/olaf.png')),

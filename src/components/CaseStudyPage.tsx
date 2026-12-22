@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { casePath, getCaseLabels, getCases, mokouranSource, type CaseStudy } from '@/content/projects';
-import { clients, links, type Lang } from '@/content/site';
+import { clients, homePath, links, type Lang } from '@/content/site';
 import { CountUp } from './CountUp';
 import { Diagram } from './Diagram';
 import { GoldSweep, Sparkle } from './Decor';
@@ -64,7 +64,7 @@ export function CaseStudyPage({ lang, slug }: { lang: Lang; slug: string }) {
   const study = cases[index];
   const t = getCaseLabels(lang);
   const otherLang: Lang = lang === 'fr' ? 'en' : 'fr';
-  const home = lang === 'fr' ? '/' : '/en';
+  const home = homePath(lang);
   const previous = cases[(index - 1 + cases.length) % cases.length];
   const next = cases[(index + 1) % cases.length];
   const legend =

@@ -5,6 +5,14 @@ export type Lang = 'fr' | 'en';
 
 export const langs: Lang[] = ['fr', 'en'];
 
+/** English is the default language, served at the root. French lives under /fr. */
+export const defaultLang: Lang = 'en';
+
+/** Path of the home page in a given language. */
+export function homePath(lang: Lang): string {
+  return lang === defaultLang ? '/' : `/${lang}`;
+}
+
 export const links = {
   calendly: 'https://calendly.com/nji-olaf',
   email: 'mailto:njivaolaf.pro@gmail.com',

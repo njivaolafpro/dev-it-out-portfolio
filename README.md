@@ -1,6 +1,6 @@
 # Portfolio de Olaf Ranaivoson
 
-Site vitrine freelance, pré-rendu en français (`/`) et en anglais (`/en`). Next.js (App Router), TypeScript, CSS maison, déployé sur Vercel.
+Site vitrine freelance, pré-rendu en anglais (`/`, langue par défaut) et en français (`/fr`). Next.js (App Router), TypeScript, CSS maison, déployé sur Vercel.
 
 ## Commandes
 

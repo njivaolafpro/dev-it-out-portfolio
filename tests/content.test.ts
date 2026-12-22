@@ -85,7 +85,7 @@ test('case studies have the same structure in French and English, and their imag
     assert.ok(!text.includes("'"), `straight apostrophe in: ${text}`);
   }
   for (const project of getDictionary('fr').projects.items) {
-    const slug = homeCardHref('fr', project.id).split('/')[2].split('#')[0];
+    const slug = homeCardHref('fr', project.id).split('#')[0].split('/').pop() ?? '';
     assert.ok(caseSlugs.includes(slug), `home card ${project.id} has no case page`);
   }
 });

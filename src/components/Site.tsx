@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import { caseSlugs, casePath, getCaseLabels, homeCardHref } from '@/content/projects';
-import { clients, emailAddress, getDictionary, links, type Lang } from '@/content/site';
+import { clients, emailAddress, getDictionary, homePath, links, type Lang } from '@/content/site';
 import { GoldSweep, Sparkle } from './Decor';
 import {
   ArrowIcon,
@@ -75,7 +75,7 @@ export function Site({ lang }: { lang: Lang }) {
 
       <header className="top">
         <div className="top-inner">
-          <a className="brand" href={lang === 'fr' ? '/' : '/en'}>
+          <a className="brand" href={homePath(lang)}>
             <span className="monogram" aria-hidden="true">
               <span>O</span>
               <span>R</span>
@@ -96,7 +96,7 @@ export function Site({ lang }: { lang: Lang }) {
           </nav>
           <a
             className="lang-switch"
-            href={otherLang === 'fr' ? '/' : '/en'}
+            href={homePath(otherLang)}
             hrefLang={otherLang}
             aria-label={t.header.switchLabel}
           >
